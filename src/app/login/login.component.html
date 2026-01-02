@@ -1,0 +1,23 @@
+<div class="overlay d-flex align-items-center  justify-content-center">
+   <div class="popup">
+    <form class="form" #loginForm="ngForm" (ngSubmit)="onSubmit(loginForm)" >
+        <div class="d-flex align-items-center mb-2 text-black fw-bold">
+             {{ !isLoginClicked ? 'Register Here' : 'Login Here' }}
+        </div>
+        <div class="content">
+        <div class="mb-3">
+            <div class="col-md-3"><label class="form-label">Email Address</label></div> 
+            <div><input placeholder="Email Adress" class="form-control"  ngModel name="email" /></div>
+        </div> 
+        <div class="mb-3">
+            <div class="col-md-3"><label class="form-label">Password</label></div> 
+            <div><input placeholder="Password" class="form-control" ngModel name="password"  /></div>
+        </div> 
+        <button class="btn btn-dark form-control mb-2" type="submit">{{ !isLoginClicked ? 'Signup' : 'Login' }} </button>
+        <div class="mb-3">
+            <div><span >{{ !isLoginClicked ?  'Already Have An Account? ' : 'Don`t Have An Account? ' }}</span><span class="text-primary cursor-pointer" (click)="isLoginClicked = !isLoginClicked">{{ isLoginClicked ? 'Register Here' : 'Login Here' }}</span></div>             
+        </div>
+        </div>
+    </form>
+   </div>
+</div>

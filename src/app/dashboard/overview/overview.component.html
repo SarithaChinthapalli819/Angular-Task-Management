@@ -1,0 +1,10 @@
+<div class="d-flex align-items-center justify-content-between">
+    <div></div>
+    <div class="d-flex align-items-center gap-2 justify-content-between">
+        <button class="btn btn-danger" (click)="clearTasks()">Clear Tasks</button>
+         <button class="btn btn-primary" (click)="isTasksFetched = !isTasksFetched">Fetch Tasks</button>
+          <button class="btn btn-warning" (click)="createTask()">Create Task</button>
+    </div>
+</div>
+<app-tasks [_isTasksFetched]="isTasksFetched" (emitEditClicked)="emitEditClicked($event)"></app-tasks>
+<app-create-task [_iscreateTask]="iscreateTask" *ngIf="iscreateTask" (emmitClose)="closePopup($event)" ></app-create-task>

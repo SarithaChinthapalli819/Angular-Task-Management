@@ -1,0 +1,13 @@
+<nav class="navbar bg-body-tertiary w-100 shadow-lg">
+    <div class="d-flex align-items--center justify-content-between w-100 p-2">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">Task Management</span>
+        </div>
+        <div class="d-flex align-items-center justify-content-between gap-3"> 
+            <a class="text-decoration-none  text-black" routerLink="login" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" *ngIf="!isLoggedin">LOGIN</a>
+             <a class="text-decoration-none  text-black" routerLink="dashboard/overview" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" *ngIf="isLoggedin">DASHBOARD</a>
+            <a class="text-decoration-none text-black"   *ngIf="isLoggedin" (click)="onLogout()">LOGOUT</a>
+        </div>
+    </div>
+</nav>
+<router-outlet></router-outlet>
